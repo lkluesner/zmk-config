@@ -84,11 +84,11 @@
                           KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,       KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
 )*/
             bindings = <
-&trans   &trans   &trans   &trans   &trans   &trans                       &trans   &trans   &trans   &trans   &trans   &trans
-&trans   &trans   &trans   &trans   &trans   &trans                       &trans   &trans   &trans   &trans   &trans   &trans 
-&trans   &trans   &trans   &trans   &trans   &trans                       &trans   &trans   &trans   &trans   &trans   &trans  
-&trans   &trans   &trans   &trans   &trans   &trans   &trans     &trans   &trans   &trans   &trans   &trans   &trans   &trans
-                  &trans   &trans   &trans   &trans   &trans     &trans   &trans   &trans   &trans   &trans
+&trans   &trans   &trans   &trans   &trans   &trans                       &trans    &trans    &trans    &trans     &trans   &trans
+&trans   &trans   &trans   &trans   &trans   &trans                       &trans    &trans    &trans    &trans     &trans   &trans 
+&trans   &trans   &trans   &trans   &trans   &trans                       &kp LEFT  &kp DOWN  &kp UP    &kp RIGHT  &trans   &trans  
+&trans   &trans   &trans   &trans   &trans   &trans   &trans     &trans   &trans    &trans    &trans    &trans     &trans   &trans
+                  &trans   &trans   &trans   &trans   &trans     &trans   &trans    &trans    &trans    &trans
             >;
 
             sensor-bindings = <&inc_dec_kp LEFT RIGHT &inc_dec_kp DOWN UP>;
