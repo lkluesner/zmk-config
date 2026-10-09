@@ -26,6 +26,32 @@
         };
     };
 
+    macros {
+        username_macro: username_macro {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <20>;
+            tap-ms = <20>;
+            bindings
+                = <&macro_tap &kp F &kp N9 &kp E &kp N1 &kp H &kp V &kp N7>
+                ;
+        };
+        ctrl_alt_del: ctrl_alt_del {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings
+                /* 1. Hold down Ctrl and Alt */
+                = <&macro_press &kp LCTRL &kp LALT>
+                /* 2. Tap the Delete key */
+                , <&macro_tap &kp DEL>
+                /* 3. Release Ctrl and Alt */
+                , <&macro_release &kp LCTRL &kp LALT>
+                ;
+        };
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
@@ -103,21 +129,32 @@
 //                    |         |         |         |         |         | |      |      |      |       |      |
             display-name = "adjust";
             bindings = <
-&bt BT_CLR        &bt BT_SEL 0   &bt BT_SEL 1   &bt BT_SEL 2   &bt BT_SEL 3   &bt BT_SEL 4                           &none &none &none &none &none &none
-&ext_power EP_TOG &none          &none          &none          &none          &none                                  &none &none &none &none &none &none
-&none             &none          &none          &none          &none          &none                                  &none &none &none &none &none &none
-&none             &none          &none          &none          &none          &none           &none           &none  &none &none &none &none &none &none
-                                 &none          &none          &none          &none           &none           &none  &none &none &none &none
+&bt BT_CLR        &bt BT_SEL 0   &bt BT_SEL 1   &bt BT_SEL 2   &bt BT_SEL 3   &bt BT_SEL 4                           &none &none           &none &none         &none &none
+&ext_power EP_TOG &none          &none          &none          &none          &none                                  &none &username_macro &none &none         &none &none
+&none             &none          &none          &none          &none          &none                                  &none &none           &none &ctrl_alt_del &none &none
+&none             &none          &none          &none          &none          &none           &none           &none  &none &none           &none &none         &none &none
+                                 &none          &none          &none          &none           &none           &none  &none &none           &none &none
             >;
         };
 
     };
 };
 
+// Override the encoder properties
 &left_encoder {
-    resolution = <2>;
+    a-gpios = <&pro_micro 14 (GPIO_ACTIVE_HIGH)>; // Remove the PULL_UP constraint
+    b-gpios = <&pro_micro 15 (GPIO_ACTIVE_HIGH)>; // Remove the PULL_UP constraint
+    steps = <120>; // 30 bumps * 4 transitions
 };
 
 &right_encoder {
-    resolution = <2>;
+    a-gpios = <&pro_micro 21 (GPIO_ACTIVE_HIGH)>; 
+    b-gpios = <&pro_micro 20 (GPIO_ACTIVE_HIGH)>; 
+    steps = <120>;
 };
+
+// Override the resolution behavior tracker
+&sensors {
+    triggers-per-rotation = <30>; // tells ZMK to count 30 distinct clicks per rotation
+};
+
