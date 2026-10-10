@@ -142,15 +142,17 @@
 
 // Override the encoder properties
 &left_encoder {
-    a-gpios = <&pro_micro 14 (GPIO_ACTIVE_HIGH)>; // Remove the PULL_UP constraint
-    b-gpios = <&pro_micro 15 (GPIO_ACTIVE_HIGH)>; // Remove the PULL_UP constraint
+    a-gpios = <&pro_micro 21 (GPIO_ACTIVE_HIGH)>; // Remove the PULL_UP constraint
+    b-gpios = <&pro_micro 20 (GPIO_ACTIVE_HIGH)>; // Remove the PULL_UP constraint
     steps = <120>; // 30 bumps * 4 transitions
+    status="okay";
 };
 
 &right_encoder {
-    a-gpios = <&pro_micro 21 (GPIO_ACTIVE_HIGH)>; 
-    b-gpios = <&pro_micro 20 (GPIO_ACTIVE_HIGH)>; 
+    a-gpios = <&pro_micro 20 (GPIO_ACTIVE_HIGH)>; 
+    b-gpios = <&pro_micro 21 (GPIO_ACTIVE_HIGH)>; 
     steps = <120>;
+    status="okay";
 };
 
 // Override the resolution behavior tracker
