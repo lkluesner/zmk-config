@@ -129,7 +129,7 @@
 //                    |         |         |         |         |         | |      |      |      |       |      |
             display-name = "adjust";
             bindings = <
-&bt BT_CLR        &bt BT_SEL 0   &bt BT_SEL 1   &bt BT_SEL 2   &bt BT_SEL 3   &bt BT_SEL 4                           &none &none           &none &none         &none &none
+&bt BT_CLR        &bt BT_SEL 0   &bt BT_SEL 1   &bt BT_SEL 2   &bt BT_SEL 3   &bt BT_SEL 4                           &none &none           &none &none         &none &soft_off
 &ext_power EP_TOG &none          &none          &none          &none          &none                                  &none &username_macro &none &none         &none &none
 &none             &none          &none          &none          &none          &none                                  &none &none           &none &ctrl_alt_del &none &none
 &none             &none          &none          &none          &none          &none           &none           &none  &none &none           &none &none         &none &none
@@ -160,3 +160,39 @@
     triggers-per-rotation = <30>; // tells ZMK to count 30 distinct clicks per rotation
 };
 
+&soft_off {
+    hold-time-ms = <2000>;               // must hold 2 seconds
+    split-peripheral-off-on-press;       // also powers off the other half
+};
+
+/ {
+    wake_keys {
+        compatible = "gpio-keys";
+
+        wake_key_top: wake_key_top {
+            gpios = <&pro_micro 5 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>;   // row 0: ESC / MINUS
+        };
+        wake_key_bottom: wake_key_bottom {
+            gpios = <&pro_micro 8 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>;   // row 3: LCTRL / RSHFT
+        };
+    };
+
+    wakeup_trigger_top: wakeup_trigger_top {
+        compatible = "zmk,gpio-key-wakeup-trigger";
+        trigger = <&wake_key_top>;
+        wakeup-source;
+        extra-gpios = <&pro_micro 19 GPIO_ACTIVE_HIGH>;   // outermost column
+    };
+
+    wakeup_trigger_bottom: wakeup_trigger_bottom {
+        compatible = "zmk,gpio-key-wakeup-trigger";
+        trigger = <&wake_key_bottom>;
+        wakeup-source;
+        extra-gpios = <&pro_micro 19 GPIO_ACTIVE_HIGH>;
+    };
+
+    soft_off_wakers {
+        compatible = "zmk,soft-off-wakeup-sources";
+        wakeup-sources = <&wakeup_trigger_top &wakeup_trigger_bottom>;
+    };
+};
