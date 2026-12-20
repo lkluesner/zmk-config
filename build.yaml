@@ -19,12 +19,12 @@
 #
 ---
 include:
-  - board: nice_nano_v2
+  - board: nice_nano//zmk
     shield: sofledongle
-  - board: nice_nano_v2
+  - board: nice_nano//zmk
     shield: sofle_left
     cmake-args: -DCONFIG_ZMK_SPLIT=y -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n
-  - board: nice_nano_v2
+  - board: nice_nano//zmk
     shield: sofle_right
-  - board: nice_nano_v2
+  - board: nice_nano//zmk
     shield: settings_reset
