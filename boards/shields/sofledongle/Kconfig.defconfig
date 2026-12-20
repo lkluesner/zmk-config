@@ -1,4 +1,4 @@
-if SHIELD_SOFLE_DONGLE
+if SHIELD_SOFLEDONGLE
 
 config ZMK_KEYBOARD_NAME
     default "Sofle Dongle"
